@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "EdgeShield AdBlock",
-  "version": "2.3.4",
+  "version": "2.4.0",
   "description": "Microsoft Edge için hızlı, hafif ve gizlilik odaklı reklam ve takipçi engelleyici.",
   "permissions": [
     "declarativeNetRequest",
@@ -34,8 +34,12 @@
   },
   "content_scripts": [
     {
-      "matches": ["<all_urls>"],
-      "js": ["popup_guard.js"],
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "popup_guard.js"
+      ],
       "run_at": "document_start",
       "all_frames": true,
       "match_about_blank": true,
@@ -43,8 +47,12 @@
       "world": "MAIN"
     },
     {
-      "matches": ["<all_urls>"],
-      "js": ["content.js"],
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content.js"
+      ],
       "run_at": "document_start",
       "all_frames": true,
       "match_about_blank": true,
@@ -97,8 +105,13 @@
   },
   "web_accessible_resources": [
     {
-      "resources": ["stubs/*"],
-      "matches": ["<all_urls>"]
+      "resources": [
+        "stubs/*"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
     }
-  ]
+  ],
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEArMd0R2sUytECDnndcphgxPf2OVYLKdkKinnMKQIjC4g8rDUPLtUfX3DqR4WCs28mzFHBo+rulSURBBi4OsqUbZIG9poh8u6S0B29EYcY6L+Wmg5t0FThxUnJhPWEp9z9+OB7/720SsIi7BqfB5t5MUFwXs+/nw2bStD7BnHtA38yH+iEvLJ/hbrtxT+X1VOlF3PVYztTYU73xgDASsj+fBTJhEQj4QnFy9lxFwNLr4K5GZAZXBDv976FnJQyA/XnD5kZ7e+4w5BQydfamzU0EjuUy47McyCbnmwlbZP1AdWaQXVP5/XTmu6zW91ViaTdh352l+to0TUewWrMEkk9GQIDAQAB"
 }
