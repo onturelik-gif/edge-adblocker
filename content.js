@@ -128,6 +128,7 @@
     "ytd-companion-slot-renderer",
     "ytd-enforcement-message-view-model",
     "tp-yt-paper-dialog:has(ytd-enforcement-message-view-model)",
+    "tp-yt-iron-overlay-backdrop:has(~ tp-yt-paper-dialog ytd-enforcement-message-view-model)",
     "ytd-rich-item-renderer:has(ytd-ad-slot-renderer)",
     "ytd-rich-item-renderer:has(ytd-in-feed-ad-layout-renderer)",
     "ytd-rich-item-renderer:has(ytd-display-ad-renderer)",
@@ -201,6 +202,31 @@
     const host = getCurrentHostname();
     if (host !== "youtube.com" && !host.endsWith(".youtube.com")) return;
 
+    // 1. Unblock page if YouTube opened an anti-adblock enforcement dialog + invisible backdrop
+    const enforcement = document.querySelector("ytd-enforcement-message-view-model");
+    if (enforcement) {
+      const dialog = enforcement.closest("tp-yt-paper-dialog");
+      if (dialog) dialog.remove();
+      else enforcement.remove();
+
+      document.querySelectorAll("tp-yt-iron-overlay-backdrop").forEach((b) => b.remove());
+      const ytdApp = document.querySelector("ytd-app");
+      if (ytdApp) {
+        ytdApp.removeAttribute("inert");
+        ytdApp.removeAttribute("aria-hidden");
+      }
+      document.documentElement.style.removeProperty("overflow");
+      if (document.body) document.body.style.removeProperty("overflow");
+
+      const mainVid = document.querySelector("video.html5-main-video");
+      if (mainVid && mainVid.paused) {
+        mainVid.play().catch(() => {});
+      }
+      chrome.runtime
+        .sendMessage({ type: "COSMETIC_BLOCKED", count: 1 })
+        .catch(() => {});
+    }
+
     const player = document.querySelector("#movie_player");
     const video = document.querySelector("video.html5-main-video");
     const isAdShowing =
@@ -242,8 +268,8 @@
           ytSpedUpByUs = true;
         } catch {}
       }
-      if (Number.isFinite(video.duration) && video.duration > 0) {
-        video.currentTime = Math.max(0, video.duration - 0.05);
+      if (Number.isFinite(video.duration) && video.duration > 0.3 && video.currentTime < video.duration - 0.25) {
+        video.currentTime = video.duration - 0.1;
       }
     }
   }

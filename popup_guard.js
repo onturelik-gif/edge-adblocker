@@ -246,6 +246,10 @@
                 stripped = true;
               }
             }
+            if (target.auxiliaryUi?.messageRenderers?.bkaEnforcementMessageViewModel) {
+              delete target.auxiliaryUi.messageRenderers.bkaEnforcementMessageViewModel;
+              stripped = true;
+            }
           };
 
           cleanTarget(obj);
