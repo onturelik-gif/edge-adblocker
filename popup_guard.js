@@ -411,31 +411,6 @@
 
           const promise = nativeFetch(input, init);
 
-          if (
-            isYouTube &&
-            isGuardActive() &&
-            urlStr &&
-            /\/youtubei\/v1\/(player|next|browse|search|reel\/)/i.test(urlStr)
-          ) {
-            return promise.then(async (res) => {
-              try {
-                const clone = res.clone();
-                const data = await clone.json();
-                stripYouTubeAds(data);
-                const headers = new Headers(res.headers);
-                headers.delete("content-length");
-                headers.delete("content-encoding");
-                return new Response(JSON.stringify(data), {
-                  status: res.status,
-                  statusText: res.statusText,
-                  headers
-                });
-              } catch {
-                return res;
-              }
-            });
-          }
-
           return promise.catch((err) => {
             if (isGuardActive() && urlStr && BAIT_FETCH_RE.test(urlStr)) {
               return new Response("/* ok */", {
